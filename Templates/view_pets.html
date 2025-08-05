@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Pets - Pet Paradise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/030/206/651/small/ai-generated-backdrop-with-pictures-of-cute-pets-puppies-and-kittens-sitting-together-on-a-white-background-free-photo.jpg');
+            opacity: 0.8;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #5a3e2b;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 253, 245, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: -1;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #6D4C41;
+            padding: 15px 50px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #EFEBE9;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #d4a373;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #EFEBE9;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #8D6E63;
+        }
+
+        /* Main Content */
+        .content-container {
+            padding: 40px 20px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .table-container {
+            background: rgba(248, 245, 240, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid #D7CCC8;
+        }
+
+        h1 {
+            color: #6D4C41;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .pets-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        .pets-table th {
+            background-color: #8D6E63;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .pets-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #D7CCC8;
+            vertical-align: middle;
+        }
+
+        .pets-table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .pets-table tr:hover {
+            background-color: rgba(141, 110, 99, 0.1);
+        }
+
+        .pet-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #D7CCC8;
+        }
+
+        .doc-img {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #D7CCC8;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-edit {
+            background-color: #5a3e2b;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #c14543;
+            color: white;
+        }
+
+        .btn-view {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .search-box {
+            padding: 10px 15px;
+            border: 1px solid #D7CCC8;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #D7CCC8;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+        }
+
+        .add-btn {
+            padding: 10px 20px;
+            background-color: #8D6E63;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-btn:hover {
+            background-color: #6D4C41;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(90, 62, 43, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #5D4037;
+            color: #EFEBE9;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #EFEBE9;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #D7CCC8;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .table-container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+            
+            .pets-table {
+                width: 100%;
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .search-container {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .search-box, .filter-select {
+                width: 100%;
+            }
+            
+            .action-btns {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-paw"></i>
+            <span>Pet Paradise</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <div class="table-container">
+            <h1><i class="fas fa-paw"></i> View Pets</h1>
+            
+            <div class="search-container">
+                <div class="filter-container">
+                    <input type="text" class="search-box" placeholder="Search pets...">
+                    <select class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Dogs">Dogs</option>
+                        <option value="Cats">Cats</option>
+                        <option value="Birds">Birds</option>
+                        <option value="Fish">Fish</option>
+                        <option value="Small Animals">Small Animals</option>
+                        <option value="Reptiles">Reptiles</option>
+                    </select>
+                </div>
+                <a href="add_pets.html" class="add-btn">
+                    <i class="fas fa-plus"></i> Add New Pet
+                </a>
+            </div>
+            
+            <table class="pets-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Breed</th>
+                        <th>Price (₹)</th>
+                        <th>Quantity</th>
+                        <th>Pet Image</th>
+                        <th>Documents</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dog</td>
+                        <td>German Shepherd</td>
+                        <td>15,000</td>
+                        <td>3</td>
+                        <td><img src="https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80?w=200" class="pet-img" alt="German Shepherd"></td>
+                        <td><img src="https://cdn-icons-png.flaticon.com/512/2991/2991112.png" class="doc-img" alt="Document"></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Cat</td>
+                        <td>Persian</td>
+                        <td>12,500</td>
+                        <td>2</td>
+                        <td><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200" class="pet-img" alt="Persian Cat"></td>
+                        <td><img src="https://cdn-icons-png.flaticon.com/512/2991/2991112.png" class="doc-img" alt="Document"></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Bird</td>
+                        <td>Parakeet</td>
+                        <td>3,500</td>
+                        <td>5</td>
+                        <td><img src="https://images.unsplash.com/photo-1555169062-013468b47731?w=200" class="pet-img" alt="Parakeet"></td>
+                        <td><img src="https://cdn-icons-png.flaticon.com/512/2991/2991112.png" class="doc-img" alt="Document"></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Fish</td>
+                        <td>Ryukin Goldfish</td>
+                        <td>1,200</td>
+                        <td>10</td>
+                        <td><img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=200" class="pet-img" alt="Goldfish"></td>
+                        <td><img src="https://cdn-icons-png.flaticon.com/512/2991/2991112.png" class="doc-img" alt="Document"></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Small Animal</td>
+                        <td>Rabbit</td>
+                        <td>4,800</td>
+                        <td>4</td>
+                        <td><img src="https://images.unsplash.com/photo-1585969646097-a1b0038c37a1?w=200" class="pet-img" alt="Rabbit"></td>
+                        <td><img src="https://cdn-icons-png.flaticon.com/512/2991/2991112.png" class="doc-img" alt="Document"></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 Pet Paradise. All Rights Reserved.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+    </footer>
+</body>
+</html>

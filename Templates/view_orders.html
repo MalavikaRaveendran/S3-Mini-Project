@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Orders - Pet Paradise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-image: url('https://images.unsplash.com/photo-1594149929911-78975a43d4f5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #5a3e2b;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 253, 245, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: -1;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #6D4C41;
+            padding: 15px 50px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #EFEBE9;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #d4a373;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #EFEBE9;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #8D6E63;
+        }
+
+        /* Main Content */
+        .content-container {
+            padding: 40px 20px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .table-container {
+            background: rgba(248, 245, 240, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid #D7CCC8;
+        }
+
+        h1 {
+            color: #6D4C41;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        .orders-table th {
+            background-color: #8D6E63;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .orders-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #D7CCC8;
+            vertical-align: middle;
+        }
+
+        .orders-table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .orders-table tr:hover {
+            background-color: rgba(141, 110, 99, 0.1);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-view {
+            background-color: #5a3e2b;
+            color: white;
+        }
+
+        .btn-update {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-cancel {
+            background-color: #c14543;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .search-box {
+            padding: 10px 15px;
+            border: 1px solid #D7CCC8;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #D7CCC8;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+        }
+
+        .status-pending {
+            color: #FF9800;
+            font-weight: 600;
+        }
+
+        .status-processing {
+            color: #2196F3;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .status-cancelled {
+            color: #F44336;
+            font-weight: 600;
+        }
+
+        .customer-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .customer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #5D4037;
+            color: #EFEBE9;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #EFEBE9;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #D7CCC8;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .table-container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+            
+            .orders-table {
+                width: 100%;
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .search-container {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .search-box, .filter-select {
+                width: 100%;
+            }
+            
+            .action-btns {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-paw"></i>
+            <span>Pet Paradise</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <div class="table-container">
+            <h1><i class="fas fa-shopping-cart"></i> View Orders</h1>
+            
+            <div class="search-container">
+                <div class="filter-container">
+                    <input type="text" class="search-box" placeholder="Search orders...">
+                    <select class="filter-select">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <input type="date" class="filter-select" placeholder="Filter by date">
+                </div>
+            </div>
+            
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total Amount</th>
+                        <th>Order Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ORD1001</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="customer-avatar" alt="Customer">
+                                <span>John Doe</span>
+                            </div>
+                        </td>
+                        <td>3 items</td>
+                        <td>₹3,450.00</td>
+                        <td>2023-06-15</td>
+                        <td class="status-completed">Completed</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>ORD1002</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="customer-avatar" alt="Customer">
+                                <span>Jane Smith</span>
+                            </div>
+                        </td>
+                        <td>2 items</td>
+                        <td>₹5,200.00</td>
+                        <td>2023-06-18</td>
+                        <td class="status-processing">Processing</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-update"><i class="fas fa-check"></i> Complete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>ORD1003</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://randomuser.me/api/portraits/men/67.jpg" class="customer-avatar" alt="Customer">
+                                <span>Robert Johnson</span>
+                            </div>
+                        </td>
+                        <td>1 item</td>
+                        <td>₹12,500.00</td>
+                        <td>2023-06-20</td>
+                        <td class="status-pending">Pending</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-update"><i class="fas fa-check"></i> Process</button>
+                                <button class="btn btn-cancel"><i class="fas fa-times"></i> Cancel</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>ORD1004</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://randomuser.me/api/portraits/women/28.jpg" class="customer-avatar" alt="Customer">
+                                <span>Emily Davis</span>
+                            </div>
+                        </td>
+                        <td>5 items</td>
+                        <td>₹8,750.00</td>
+                        <td>2023-06-22</td>
+                        <td class="status-cancelled">Cancelled</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>ORD1005</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" class="customer-avatar" alt="Customer">
+                                <span>Michael Wilson</span>
+                            </div>
+                        </td>
+                        <td>2 items</td>
+                        <td>₹6,300.00</td>
+                        <td>2023-06-25</td>
+                        <td class="status-processing">Processing</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-view"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-update"><i class="fas fa-check"></i> Complete</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 Pet Paradise. All Rights Reserved.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+    </footer>
+</body>
+</html>
